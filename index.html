@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+        /* --- ЗАСТАВКА --- */
+        .splash {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: #2c2f3a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            animation: fadeOut 4s forwards;
+            animation-delay: 3s;
+        }
+
+        .splash-text {
+            color: white;
+            font-size: 26px;
+            opacity: 0;
+            animation: fadeIn 2s forwards, pulse 2s infinite;
+        }
+
+        /* --- ОСНОВА --- */
+        .main {
+            width: 100%;
+            height: 100vh;
+            background: #2c2f3a;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: showMain 1s forwards;
+            animation-delay: 6s;
+        }
+
+        /* --- ФОТО --- */
+        .photo {
+            position: absolute;
+            width: 110px;
+            height: 140px;
+            background: white;
+            padding: 6px;
+            animation: float 4s ease-in-out infinite;
+            transform: rotate(var(--r));
+            transition: 0.3s;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* позиции */
+        .p1 {
+            top: 5%;
+            left: 5%;
+            --r: -15deg;
+        }
+
+        .p2 {
+            top: 10%;
+            right: 10%;
+            --r: 10deg;
+        }
+
+        .p3 {
+            top: 40%;
+            left: 0%;
+            --r: -10deg;
+        }
+
+        .p4 {
+            bottom: 10%;
+            left: 10%;
+            --r: 15deg;
+        }
+
+        .p5 {
+            bottom: 5%;
+            right: 5%;
+            --r: -10deg;
+        }
+
+        .p6 {
+            top: 30%;
+            right: 0%;
+            --r: 12deg;
+        }
+
+        /* --- КАРТОЧКИ --- */
+        .card,
+        .second {
+            width: 75%;
+            background: #9aa9bc;
+            padding: 20px;
+            z-index: 2;
+            text-align: center;
+            position: absolute;
+
+            /* ВАЖНО: теперь адаптивная высота */
+            height: auto;
+        }
+
+        .card h1,
+        .second h1 {
+            margin-bottom: 15px;
+        }
+
+        .card p,
+        .second p {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* скрытие */
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+        }
+
+        /* появление */
+        .visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* плавность */
+        .card,
+        .second {
+            transition: 0.5s;
+        }
+
+        /* кнопки */
+        .button {
+            display: inline-block;
+            padding: 10px 15px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* --- ВИДЕО --- */
+        .video {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 6px;
+            width: 300px;
+            height: 300px;
+        }
+
+
+
+        /* --- АНИМАЦИИ --- */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @keyframes showMain {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(var(--r));
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(var(--r));
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="splash">
+        <div class="splash-text">С днём рождения, Артур!</div>
+    </div>
+
+    <div class="main">
+
+        <!-- фото -->
+        <div class="photo p1"><img src="1.jpg"></div>
+        <div class="photo p2"><img src="2.jpg"></div>
+        <div class="photo p3"><img src="3.jpg"></div>
+        <div class="photo p4"><img src="4.jpg"></div>
+        <div class="photo p5"><img src="5.jpg"></div>
+        <div class="photo p6"><img src="6.jpg"></div>
+
+        <!-- первая карточка -->
+        <div class="card visible" id="card1">
+            <h1>Привет, привет!</h1>
+            <h2> Ещё раз поздравляю тебя💐🎁🎉</h2>
+            <pre>
+
+            Очень жаль, что мы с тобой находимся не рядом и я не могу сказать это лично (а хотелось бы)
+            Ты потрясающий человек и я хочу, чтобы ты это знал.
+            
+            Пускай в этот прекрасный день, а именно 25 апреля, у тебя сбылись все твои мечты и желания❤️
+            
+            Лично хочу пожелать тебе банального щастья и здоровья, ведь оно нужно всегда и всем. 
+            Также желаю успехов в футболе и спорте целом..</pre>
+            <div class="button" onclick="openSecond()">Нажми сюда</div>
+        </div>
+
+        <!-- вторая карточка -->
+        <div class="second hidden" id="card2">
+            <pre>
+            Сонце в небі наче срака
+            У дворі насрав собака
+            Бобік жучку десь їбе
+            З днем на родження тебе!
+            </pre>
+
+            <!-- ВИДЕО -->
+            <video id="video" class="video" src="video.mp4" muted></video>
+
+            <div class="button" onclick="goBack()">Назад</div>
+        </div>
+
+    </div>
+
+    <script>
+        const card1 = document.getElementById('card1');
+        const card2 = document.getElementById('card2');
+        const video = document.getElementById('video');
+
+        function openSecond() {
+            card1.classList.remove('visible');
+            card1.classList.add('hidden');
+
+            card2.classList.remove('hidden');
+            card2.classList.add('visible');
+
+            // запуск видео
+            video.currentTime = 0;
+            video.play();
+        }
+
+        function goBack() {
+            card2.classList.remove('visible');
+            card2.classList.add('hidden');
+
+            card1.classList.remove('hidden');
+            card1.classList.add('visible');
+
+            // остановка видео
+            video.pause();
+            video.currentTime = 0;
+        }
+    </script>
+
+</body>
+
+</html>
